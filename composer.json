@@ -1,0 +1,60 @@
+{
+    "name": "varsite/media",
+    "description": "Moduł Media — biblioteka plików platformy (upload, storage, metadane, pipeline).",
+    "type": "library",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.3",
+        "illuminate/support": "^12.0",
+        "illuminate/database": "^12.0",
+        "illuminate/http": "^12.0",
+        "illuminate/bus": "^12.0",
+        "illuminate/queue": "^12.0",
+        "intervention/image": "^3.0",
+        "james-heinrich/getid3": "^1.9",
+        "varsite/platform": "^0.1"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0",
+        "pestphp/pest": "^3.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Varsite\\Media\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Varsite\\Media\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Varsite\\Media\\MediaServiceProvider"
+            ]
+        },
+        "branch-alias": {
+            "dev-main": "0.1.x-dev"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "scripts": {
+        "test": "pest"
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../../core",
+            "options": {
+                "symlink": true
+            }
+        }
+    ]
+}
