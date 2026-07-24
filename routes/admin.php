@@ -8,6 +8,7 @@ use Varsite\Media\Http\Controllers\Admin\MediaIndexController;
 use Varsite\Media\Http\Controllers\Admin\MediaShowController;
 use Varsite\Media\Http\Controllers\Admin\MediaStoreController;
 use Varsite\Media\Http\Controllers\Admin\MediaUpdateController;
+use Varsite\Media\Http\Controllers\Admin\StorageStatsController;
 
 /**
  * Admin API modułu Media. Autoryzacja: auth:sanctum + polityki (RBAC).
@@ -17,6 +18,7 @@ return static function (ScopedRoutes $r): void {
     $r->middleware(['auth:sanctum'])
         ->prefix('api/v1/admin/media')
         ->group(function (ScopedRoutes $r): void {
+            $r->get('stats/storage', StorageStatsController::class);
             $r->get('/', MediaIndexController::class);
             $r->post('/', MediaStoreController::class);
             $r->get('{media}', MediaShowController::class);
