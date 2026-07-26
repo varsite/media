@@ -17,6 +17,11 @@ final class MediaModule implements PlatformModule
         return 'media';
     }
 
+    public function label(): string
+    {
+        return 'Biblioteka mediów';
+    }
+
     public function version(): string
     {
         return '1.0.0';

@@ -27,7 +27,6 @@ use Varsite\Platform\Capabilities\Filter;
 use Varsite\Platform\Capabilities\ResourceCapability;
 use Varsite\Platform\Capabilities\WidgetCapability;
 use Varsite\Platform\Capabilities\CapabilityRegistry;
-use Varsite\Platform\Support\NavRegistry;
 
 final class MediaServiceProvider extends ServiceProvider
 {
@@ -65,9 +64,6 @@ final class MediaServiceProvider extends ServiceProvider
         $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
         $this->app->make(ModuleRouteRegistrar::class)
             ->register('media', require __DIR__.'/../routes/admin.php');
-
-        $this->app->make(NavRegistry::class)
-            ->item('Treść', ['id' => 'media', 'label' => 'Media', 'icon' => 'image', 'href' => '/media', 'order' => 30], groupOrder: 20);
 
         $this->registerResourceCapabilitys();
 
