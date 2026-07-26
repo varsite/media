@@ -3,6 +3,17 @@
 declare(strict_types=1);
 
 return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | Limit przestrzeni biblioteki
+    |--------------------------------------------------------------------------
+    | W bajtach. 0 wyłącza pasek wykorzystania. Ta wartość jest WYŁĄCZNIE
+    | domyślną — po pierwszym zapisie w panelu właścicielem limitu są ustawienia
+    | platformy (grupa media.general), zgodnie z zasadą jednego właściciela faktu.
+    */
+    'storage_limit_bytes' => (int) env('MEDIA_STORAGE_LIMIT', 5 * 1024 * 1024 * 1024),
+
     // Dysk Flysystem (host-agnostyczny, przez env): local | s3 | r2 ...
     'disk' => env('MEDIA_DISK', env('FILESYSTEM_DISK', 'local')),
 

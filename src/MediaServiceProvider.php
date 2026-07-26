@@ -25,6 +25,7 @@ use Varsite\Platform\Capabilities\Column;
 use Varsite\Platform\Capabilities\Field;
 use Varsite\Platform\Capabilities\Filter;
 use Varsite\Platform\Capabilities\ResourceCapability;
+use Varsite\Platform\Capabilities\SettingCapability;
 use Varsite\Platform\Capabilities\WidgetCapability;
 use Varsite\Platform\Capabilities\CapabilityRegistry;
 
@@ -98,6 +99,21 @@ final class MediaServiceProvider extends ServiceProvider
                     Field::text('original_name')->label('Nazwa pliku')->required(),
                 ])
                 ->actions([Action::edit(), Action::delete()->permission('media.delete')]),
+        )->register(
+            SettingCapability::make('media.general')
+                ->label('Ustawienia mediów')
+                ->description('Limit przestrzeni biblioteki wykorzystywany do obliczania zajętości.')
+                ->icon('image')
+                ->permission('media.view')
+                ->fields([
+                    Field::number('storage_limit_bytes')->label('Limit przestrzeni (bajty)')
+                        ->hint('0 wyłącza pasek wykorzystania. 5368709120 to 5 GB.'),
+                ])
+                // Wartość z .env jest WYŁĄCZNIE domyślną: po pierwszym zapisie
+                // właścicielem limitu są ustawienia platformy (N14).
+                ->defaults(['storage_limit_bytes' => (int) config('media.storage_limit_bytes', 0)])
+                ->rules(['storage_limit_bytes' => ['nullable', 'integer', 'min:0']])
+                ->appliesTo(['storage_limit_bytes' => 'media.storage_limit_bytes']),
         )->register(
             WidgetCapability::make('media.storage')
                 ->label('Wykorzystanie przestrzeni')

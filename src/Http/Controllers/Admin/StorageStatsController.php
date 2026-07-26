@@ -15,11 +15,17 @@ final class StorageStatsController
         $bytes = (int) Media::query()->sum('size');
         $files = Media::query()->count();
 
-        return response()->json(['data' => [
+        // Limit z konfiguracji modułu; bez niego pasek postępu nie ma odniesienia
+        // i widget pokazuje samą wartość.
+        $limit = (int) config('media.storage_limit_bytes', 0);
+
+        return response()->json(['data' => array_filter([
             'value' => $this->human($bytes),
             'delta' => $files,
             'hint' => sprintf('%d %s w bibliotece', $files, $this->plural($files)),
-        ]]);
+            'percent' => $limit > 0 ? min(100, (int) round($bytes / $limit * 100)) : null,
+            'limit' => $limit > 0 ? $this->human($limit) : null,
+        ], static fn (mixed $v): bool => $v !== null)]);
     }
 
     private function human(int $bytes): string
