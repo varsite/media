@@ -72,11 +72,14 @@ final class MediaServiceProvider extends ServiceProvider
 
         Gate::policy(Media::class, MediaPolicy::class);
 
-        $this->app->make(ModuleManager::class)->register(new MediaModule);
-
-        $this->publishes([
-            __DIR__.'/../config/media.php' => config_path('media.php'),
-        ], 'media-config');
+        $this->app->make(ModuleManager::class)->module(
+            new MediaModule(),
+            function (): void {
+            $this->publishes([
+                __DIR__.'/../config/media.php' => config_path('media.php'),
+            ], 'media-config');
+            },
+        );
     }
 
     /** Zasób panelu modułu Media (Warstwa deklaratywna). */
