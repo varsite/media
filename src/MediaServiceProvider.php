@@ -87,7 +87,7 @@ final class MediaServiceProvider extends ServiceProvider
     {
         $this->app->make(CapabilityRegistry::class)->register(
             ResourceCapability::make('media.library')
-                ->label('Plik', 'Biblioteka mediów')
+                ->label('Plik', 'Biblioteka')
                 ->icon('image')
                 ->endpoint('/v1/admin/media')
                 ->permission('media.view')
